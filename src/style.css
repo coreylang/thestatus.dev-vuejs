@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Optional plugins */
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/* Prefer class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 2px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.04);
+  --shadow-floating: 0 10px 30px rgba(0,0,0,0.12), 0 1px 0 rgba(0,0,0,0.04);
+  --shadow-elevated: 0 24px 48px rgba(0,0,0,0.18), 0 2px 0 rgba(0,0,0,0.05);
+
+  /* Food palette — scales intentionally concise (100–900) */
+  /* Basil (Green) */
+  --color-basil-100: #e8f6ec;
+  --color-basil-200: #c9ecd5;
+  --color-basil-300: #9fddb7;
+  --color-basil-400: #6fcb94;
+  --color-basil-500: #22c55e; /* brand-leaning emerald */
+  --color-basil-600: #16a34a;
+  --color-basil-700: #15803d;
+  --color-basil-800: #166534;
+  --color-basil-900: #14532d;
+
+  /* Tomato (Red) */
+  --color-tomato: #ff6347;
+  --color-tomato-100: #fee2e2;
+  --color-tomato-200: #fecaca;
+  --color-tomato-300: #fca5a5;
+  --color-tomato-400: #f87171;
+  --color-tomato-500: #ef4444;
+  --color-tomato-600: #dc2626;
+  --color-tomato-700: #b91c1c;
+  --color-tomato-800: #991b1b;
+  --color-tomato-900: #7f1d1d;
+
+  /* Citrus (Orange) */
+  --color-citrus-100: #ffedd5;
+  --color-citrus-200: #fed7aa;
+  --color-citrus-300: #fdba74;
+  --color-citrus-400: #fb923c;
+  --color-citrus-500: #f97316;
+  --color-citrus-600: #ea580c;
+  --color-citrus-700: #c2410c;
+  --color-citrus-800: #9a3412;
+  --color-citrus-900: #7c2d12;
+
+  /* Blueberry (Deep blue with a hint of purple) */
+  --color-blueberry-100: #e9ecff;
+  --color-blueberry-200: #d4dbff;
+  --color-blueberry-300: #b1bfff;
+  --color-blueberry-400: #8798ff;
+  --color-blueberry-500: #5c6cff; /* primary blueberry */
+  --color-blueberry-600: #3f4dd1;
+  --color-blueberry-700: #2f3baa;
+  --color-blueberry-800: #262f88;
+  --color-blueberry-900: #1f276e;
+
+  /* Eggplant (Purple Vegetable) */
+  --color-eggplant-100: #f2eafa;  /* very light lavender */
+  --color-eggplant-200: #e4d4f2;
+  --color-eggplant-300: #c9a9e8;
+  --color-eggplant-400: #a678d2;
+  --color-eggplant-500: #7c3aed;  /* rich eggplant core */
+  --color-eggplant-600: #6d28d9;
+  --color-eggplant-700: #5b21b6;
+  --color-eggplant-800: #4c1d95;
+  --color-eggplant-900: #3b0764;  /* darkest, earthy */
+
+  /* Neutrals */
+  --color-ink-50:  #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1f2937;
+  --color-ink-900: #0f172a;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+
+  /* Semantic roles */
+  --color-brand: var(--color-basil-600);
+  --color-accent: var(--color-blueberry-600);
+  --color-success: var(--color-basil-600);
+  --color-warning: var(--color-citrus-500);
+  --color-danger: var(--color-tomato-600);
+  --color-info: var(--color-blueberry-600);
+
+  /* Component tokens */
+  --btn-radius: var(--radius-sm);
+  --card-radius: var(--radius-md);
+  --card-shadow: var(--shadow-subtle);
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--color-accent) 35%, white);
+
+  --color-test: hotpink;
+}
+
+@layer utilities {
+  .bg-brand { background-color: var(--color-brand); }
+  .text-brand { color: var(--color-brand); }
+  .ring-brand { --tw-ring-color: var(--color-brand); }
+  .bg-accent { background-color: var(--color-accent); }
+  .text-accent { color: var(--color-accent); }
+}
+
+/* Dark mode overrides (class .dark on <html> or <body>) */
+@theme .dark {
+  --color-bg: #0b1220;
+  --color-surface: #0f172a;
+  --color-ink-50:  #0b1220;
+  --color-ink-100: #0f172a;
+  --color-ink-200: #111827;
+  --color-ink-300: #1f2937;
+  --color-ink-400: #4b5563;
+  --color-ink-500: #6b7280;
+  --color-ink-600: #9ca3af;
+  --color-ink-700: #cbd5e1;
+  --color-ink-800: #e5e7eb;
+  --color-ink-900: #f8fafc;
+
+  /* Slightly richer food colors in dark */
+  --color-basil-500: #34d399;
+  --color-blueberry-500: #6b7bff;
+
+  --color-brand: var(--color-basil-500);
+  --color-accent: var(--color-blueberry-500);
+}
